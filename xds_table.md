@@ -1,6 +1,7 @@
 # XDS processing of the beamline example data sets
 
-The collection of example data at https://github.com/HDRMX/beamline-example-data-links was put together by Clemens Vonrhein (Global Phasing).
+The collection of example data at https://github.com/HDRMX/beamline-example-data-links was started by Graeme Winter
+(see [his posting on CCP4BB](https://www.jiscmail.ac.uk/cgi-bin/wa-jisc.exe?A2=CCP4BB;fe15deb4.2608)) and put together by Clemens Vonrhein (Global Phasing).
 It links to raw diffraction data from many beamlines and detectors. This is an attempt to process the collection with XDS, to see which data
 sets can be successfully processed, which are problematic and how good the data are. The [table of all sweeps](#all-sweeps) gives, among other things, the refined
 direct beam position, and its remarks note any ROTATION_AXIS that differs from the one generate_XDS.INP writes, to facilitate processing and
