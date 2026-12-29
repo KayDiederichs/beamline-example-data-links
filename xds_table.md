@@ -1,8 +1,27 @@
 # XDS processing of the beamline example data sets
 
-903 rows: 693 sweeps integrated, 4 integrated from the best indexing attempt (to be checked), 0 failed, 155 not processable / not data / duplicates, 51 data sets not downloaded.
+The collection of example data at https://github.com/HDRMX/beamline-example-data-links was put together by Clemens Vonrhein (Global Phasing).
+It links to raw diffraction data from many beamlines and detectors. This is an attempt to process the collection with XDS, to see which data
+sets can be successfully processed, which are problematic and how good the data are. The [table of all sweeps](#all-sweeps) gives, among other things, the refined
+direct beam position, and its remarks note any ROTATION_AXIS that differs from the one generate_XDS.INP writes, to facilitate processing and
+re-processing by others.
 
-XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); space group as chosen by CORRECT and pointless (screw axes not always decided). CC1/2: `*` = significant at the 0.1 % level. Direct beam X Y: where the direct beam hits the detector, as refined by the final CORRECT step (DETECTOR COORDINATES (PIXELS) OF DIRECT BEAM in CORRECT.LP); this is not ORGX ORGY, the detector point closest to the crystal, which is the same only if the beam is normal to the detector. Empty if not integrated. Rings found (masked): number of powder rings (ice, salt) within the XDS resolution range, found in the spots that do not fit the lattice: hexagonal-ice positions with significantly more spots than their neighbourhood, and other rings whose spots cover at least 75 % of the circle; in brackets how many of them were masked with EXCLUDE_RESOLUTION_RANGE=, because CC1/2 rose there although the data were weak. ROTATION_AXIS is the one generate_XDS.INP writes; the remark says when ORGX ORGY or ROTATION_AXIS were not taken from the frame header. PDB values from the mmCIF of the entry.
+## How the data were processed
+
+The input file XDS.INP of each data set was written by [generate_XDS.INP](https://wiki.uni-konstanz.de/xds/index.php/generate_XDS.INP),
+version 1.38 to 1.40 (16-23 Dec 2026) for 691 of the 697 sweeps, version 1.31 to 1.37 (23-28 Nov 2026) for the other 6.
+Values that generate_XDS.INP cannot get from the frame headers are named in the remark column ("not from the frame
+header: ..."). The data were processed with XDS (version of Apr 16, 2026, BUILT=20261112), with its defaults for the size of the integration
+box (`RELRAD= 5`, `CUT= 2`). The processing (indexing, beamstop mask, space group, resolution cutoff, powder rings,
+statistics) was automated with a script (bash and Python) developed with the help of Claude (Anthropic); its decisions
+and their reasons are written into each data set's XDS.INP and fast_report.txt.
+
+Every row of the table shows the result of this automatic processing; where processing by hand or further refinement of the parameters gave
+better data, the remark says so. Exceptions, without an automatic result: 3h50_5 (processed by hand) and 4mqt (17 wedges merged).
+
+For each sweep there is a file `XDS.INP.<entry>` in https://wiki.uni-konstanz.de/pub/beamline-example-data/ for processing it again from the
+frames: it has the refined geometry and unit-cell axes, and a header with the download location of the data, the values of the table and the
+positions of the powder rings.
 
 ## How many data sets integrate with the defaults of generate_XDS.INP
 
@@ -31,6 +50,10 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | APS SBC | 0 | 6 | 0 |
 
 ## All sweeps
+
+903 rows: 693 sweeps integrated, 4 integrated from the best indexing attempt (to be checked), 0 failed, 155 not processable / not data / duplicates, 51 data sets not downloaded.
+
+XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); space group as chosen by CORRECT and pointless (screw axes not always decided). CC1/2: `*` = significant at the 0.1 % level. Direct beam X Y: where the direct beam hits the detector, as refined by the final CORRECT step (DETECTOR COORDINATES (PIXELS) OF DIRECT BEAM in CORRECT.LP); this is not ORGX ORGY, the detector point closest to the crystal, which is the same only if the beam is normal to the detector. Empty if not integrated. Rings found (masked): number of powder rings (ice, salt) within the XDS resolution range, found in the spots that do not fit the lattice: hexagonal-ice positions with significantly more spots than their neighbourhood, and other rings whose spots cover at least 75 % of the circle; in brackets how many of them were masked with EXCLUDE_RESOLUTION_RANGE=, because CC1/2 rose there although the data were weak. ROTATION_AXIS is the one generate_XDS.INP writes; the remark says when ORGX ORGY or ROTATION_AXIS were not taken from the frame header. PDB values from the mmCIF of the entry.
 
 | entry | PDB | PDB space group | PDB cell (a b c / α β γ) | PDB resolution (Å) | XDS space group | XDS cell (a b c / α β γ) | XDS resolution (Å) | ISa | CC1/2 highest shell (%) (shell, Å) | direct beam X Y (pixels, refined) | rings found (masked) | remark |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -937,19 +960,3 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 9z7o | 9Z7O | H 3 | 159.08 159.08 176.20 / 90 90 120 | 3.40 | R3 (146) | 159.12 159.12 176.21 / 90 90 120 | 49.95-3.43 | 11.61 | 50.2* (3.64-3.43) | 2097.7 2189.3 | 3(0) |  |
 | 9zlo | 9ZLO | P 21 21 21 | 38.39 89.98 106.97 / 90 90 90 | 2.00 | P212121 (19) | 38.42 90.02 107.07 / 90 90 90 | 46.02-1.59 | 21.88 | 12.5* (1.69-1.59) | 2103.8 2236.3 | 6(0) |  |
 | dls_jf1m |  |  |  |  | I23 (197) | 78.12 78.12 78.12 / 90 90 90 | 17.47-1.42 | 12.61 | 17.5* (1.51-1.42) | 518.4 524.7 | 0(0) | not from the frame header: DETECTOR, MINIMUM_VALID_PIXEL_VALUE, OVERLOAD, NX, NY, QX, QY, ORGX ORGY, DETECTOR_DISTANCE, OSCILLATION_RANGE, STARTING_ANGLE, X-RAY_WAVELENGTH, SENSOR_THICKNESS, ROTATION_AXIS - DLS JUNGFRAU 1M NeXus converted to CBF with DIALS 3.21 (dials.import, dials.convert_to_cbf); generate_XDS.INP cannot read the GENERIC CBF header - geometry from dials.show (axis 0 -1 0 in the dxtbx frame = 0 1 0 in XDS) |
-
----
-
-This is an attempt to process the collection of beamline data with XDS, to see which can be successfully processed, which are problematic and how good the data are. The refined direct beam position was collected in the table, and the remark notes any ROTATION_AXIS that differs from the one generate_XDS.INP writes, to facilitate processing and re-processing by others.
-
-**How these results were obtained.** The input file XDS.INP of each data set was written by [generate_XDS.INP](https://wiki.uni-konstanz.de/xds/index.php/generate_XDS.INP),
-version 1.38 to 1.40 (16-23 Dec 2026) for 691 of the 697 sweeps, version 1.31 to 1.37 (23-28 Nov 2026) for the other 6.
-Values that generate_XDS.INP cannot get from the frame headers are named in the remark column ("not from the frame
-header: ..."). The data were processed with XDS (version of Apr 16, 2026, BUILT=20261112), with its defaults for the size of the integration
-box (`RELRAD= 5`, `CUT= 2`). The processing (indexing, beamstop mask, space group, resolution cutoff, powder rings,
-statistics) was automated with a script (bash and Python) developed with the help of Claude (Anthropic); its decisions
-and their reasons are written into each data set's XDS.INP and fast_report.txt. Every row shows the result of this
-automatic processing; where processing by hand or further refinement of the parameters gave better data, the remark says so.
-Exceptions, without an automatic result: 3h50_5 (processed by hand) and 4mqt (17 wedges merged). For each sweep there is
-a file `XDS.INP.<entry>` in https://wiki.uni-konstanz.de/pub/beamline-example-data/ for processing it again from the frames: it has the refined
-geometry and unit-cell axes, and a header with the download location of the data, the values of this table and the positions of the powder rings.
