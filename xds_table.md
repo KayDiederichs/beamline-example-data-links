@@ -1,5 +1,7 @@
 # XDS processing of the beamline example data sets
 
+This table and its future updates are available from XDSwiki (https://wiki.uni-konstanz.de/xds/index.php/Beamline_example_data).
+
 The collection of example data at https://github.com/HDRMX/beamline-example-data-links was started by Graeme Winter
 (see [his posting on CCP4BB](https://www.jiscmail.ac.uk/cgi-bin/wa-jisc.exe?A2=CCP4BB;fe15deb4.2608)) and put together by Clemens Vonrhein (Global Phasing).
 It links to raw diffraction data from many beamlines and detectors. This is an attempt to process the collection with XDS, to see which data
