@@ -10,7 +10,7 @@ re-processing by others.
 ## How the data were processed
 
 The input file XDS.INP of each data set was written by [generate_XDS.INP](https://wiki.uni-konstanz.de/xds/index.php/generate_XDS.INP),
-version 1.38 to 1.40 (16-23 Dec 2026) for 691 of the 697 sweeps, version 1.31 to 1.37 (23-28 Nov 2026) for the other 6.
+version 1.38 to 1.40 (16-23 Dec 2026) for 698 of the 704 sweeps, version 1.31 to 1.37 (23-28 Nov 2026) for the other 6.
 Values that generate_XDS.INP cannot get from the frame headers are named in the remark column ("not from the frame
 header: ..."). The data were processed with XDS (version of Apr 16, 2026, BUILT=20261112), with its defaults for the size of the integration
 box (`RELRAD= 5`, `CUT= 2`). The processing (indexing, beamstop mask, space group, resolution cutoff, powder rings,
@@ -26,33 +26,60 @@ positions of the powder rings.
 
 ## How many data sets integrate with the defaults of generate_XDS.INP
 
-354 of the 413 processable data sets (86 %) integrated with the values generate_XDS.INP takes from the frame headers, unchanged. One line per data set (its best sweep); collection year from the first frame (406 data sets), else from the PDB entry (62, mostly data sets not downloaded).
+357 of the 417 processable data sets (86 %) integrated with the values generate_XDS.INP takes from the frame headers, unchanged. One line per data set (its best sweep); collection year from the first frame (410 data sets), else from the PDB entry (58, mostly data sets not downloaded).
 
 | outcome | ≤2005 | 2006–10 | 2011–15 | 2016–20 | 2021–26 | all |
 |---|---:|---:|---:|---:|---:|---:|
-| defaults | 24 | 38 | 85 | 93 | 114 | 354 |
-| header values corrected automatically | 2 | 5 | 4 | 7 | 1 | 19 |
+| defaults | 24 | 40 | 85 | 94 | 114 | 357 |
+| header values corrected automatically | 3 | 5 | 4 | 7 | 1 | 20 |
 | header values corrected by hand | 1 | 1 | 3 | 0 | 2 | 7 |
 | other decisions by hand | 0 | 0 | 2 | 0 | 0 | 2 |
 | crystal (wrong lattice / other crystal form) | 0 | 1 | 7 | 2 | 8 | 18 |
 | deposit incomplete | 0 | 1 | 4 | 0 | 2 | 7 |
 | detector (APS SBC CCD) | 5 | 1 | 0 | 0 | 0 | 6 |
 | not data | 0 | 0 | 3 | 0 | 1 | 4 |
-| not downloaded | 1 | 2 | 5 | 26 | 17 | 51 |
-| **processable** (all but not data / not downloaded) | 32 | 47 | 105 | 102 | 127 | 413 |
-| **defaults, % of processable** | 75 | 81 | 81 | 91 | 90 | 86 |
+| not downloaded | 0 | 0 | 5 | 25 | 17 | 47 |
+| **processable** (all but not data / not downloaded) | 33 | 49 | 105 | 103 | 127 | 417 |
+| **defaults, % of processable** | 73 | 82 | 81 | 91 | 90 | 86 |
 
 | detector | defaults | processable | % |
 |---|---:|---:|---:|
-| Pilatus | 127 | 136 | 93 |
+| Pilatus | 128 | 137 | 93 |
 | Eiger | 54 | 60 | 90 |
-| MAR/Rayonix | 80 | 99 | 81 |
-| ADSC | 86 | 103 | 83 |
+| MAR/Rayonix | 80 | 100 | 80 |
+| ADSC | 88 | 105 | 84 |
 | APS SBC | 0 | 6 | 0 |
+
+**Not downloaded:** the reasons for the 47 data sets.
+
+| reason | data sets |
+|---|---:|
+| XFEL data: stills, which XDS cannot process | 23 |
+| archive Fairdata (Finland): does not support automatic downloads | 10 |
+| ESRF data portal: no automatic download | 7 |
+| serial crystallography at a synchrotron with stills, which XDS cannot process | 4 |
+| no data found at the address given | 2 |
+| too large (1.3 TB) | 1 |
+
+**Not data:** there is no rotation sweep to process. This holds for 4 data sets as a whole, and for 119 rows of the table of all sweeps: most of them are additional files in deposits that also have good sweeps.
+
+| reason | data sets | rows |
+|---|---:|---:|
+| stills (XFEL, Laue and others) | 3 | 36 |
+| copies of another sweep or of its master file | 0 | 26 |
+| single frames (characterisation, snapshots) | 0 | 15 |
+| metadata files without images | 0 | 14 |
+| X-ray centring and raster scans | 0 | 10 |
+| background exposures, or powder rings only | 0 | 7 |
+| parts of a sweep that was processed as a whole | 0 | 6 |
+| a few screening shots at different angles | 0 | 4 |
+| only a file of scaled intensities, no images | 1 | 1 |
+
+Serial crystallography is not a reason by itself: small rotation sweeps of many crystals can be processed one by one with XDS and then merged, as was done with the 17 wedges of 4mqt.
 
 ## All sweeps
 
-903 rows: 693 sweeps integrated, 4 integrated from the best indexing attempt (to be checked), 0 failed, 155 not processable / not data / duplicates, 51 data sets not downloaded.
+906 rows: 700 sweeps integrated, 4 integrated from the best indexing attempt (to be checked), 0 failed, 155 not processable / not data / duplicates, 47 data sets not downloaded.
 
 XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); space group as chosen by CORRECT and pointless (screw axes not always decided). CC1/2: `*` = significant at the 0.1 % level. Direct beam X Y: where the direct beam hits the detector, as refined by the final CORRECT step (DETECTOR COORDINATES (PIXELS) OF DIRECT BEAM in CORRECT.LP); this is not ORGX ORGY, the detector point closest to the crystal, which is the same only if the beam is normal to the detector. Empty if not integrated. Rings found (masked): number of powder rings (ice, salt) within the XDS resolution range, found in the spots that do not fit the lattice: hexagonal-ice positions with significantly more spots than their neighbourhood, and other rings whose spots cover at least 75 % of the circle; in brackets how many of them were masked with EXCLUDE_RESOLUTION_RANGE=, because CC1/2 rose there although the data were weak. ROTATION_AXIS is the one generate_XDS.INP writes; the remark says when ORGX ORGY or ROTATION_AXIS were not taken from the frame header. PDB values from the mmCIF of the entry.
 
@@ -303,7 +330,7 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 4ntl_2 | 4NTL | I 4 2 2 | 97.16 97.16 144.69 / 90 90 90 | 1.80 | I422 (97) | 97.47 97.47 145.23 / 90 90 90 | 43.36-1.70 | 17.38 | 14.0* (1.80-1.70) | 1522.8 1459.1 | 2(0) |  |
 | 4ntl_3 | 4NTL | I 4 2 2 | 97.16 97.16 144.69 / 90 90 90 | 1.80 | I422 (97) | 97.15 97.15 144.73 / 90 90 90 | 43.21-1.62 | 12.59 | 17.8* (1.72-1.62) | 1522.8 1459.1 | 1(0) |  |
 | 4ohc | 4OHC | P 1 | 76.31 82.97 83.10 / 105.83 104.27 117.36 | 1.85 |  |  |  |  |  |  |  | the archive holds no series of 10 or more frames |
-| 4ow3 | 4OW3 | P 61 2 2 | 92.89 92.89 130.44 / 90 90 120 | 2.10 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1169543) |
+| 4ow3 | 4OW3 | P 61 2 2 | 92.89 92.89 130.44 / 90 90 120 | 2.10 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1169543) |
 | 4pnj | 4PNJ | P 6 | 90.31 90.31 45.20 / 90 90 120 | 1.36 |  |  |  |  |  |  |  | stills (OSCILLATION_RANGE 0 in the frame headers): cannot be processed with XDS (LCLS XPP XFEL stills, 936 single frames) |
 | 4pr9 | 4PR9 | P 32 1 2 | 102.58 102.58 190.77 / 90 90 120 | 3.20 | P3112 (151) | 102.56 102.56 190.75 / 90 90 120 | 42.01-2.75 | 28.31 | 17.6* (2.91-2.75) | 1968.9 2041.6 | 3(0) |  |
 | 4qgr | 4QGR | P 1 21 1 | 47.69 92.06 86.41 / 90 96.82 90 | 1.75 | P21 (4) | 47.66 92.07 86.40 / 90 96.80 90 | 39.51-1.54 | 17.91 | 47.1* (1.64-1.54) | 1533.6 1535.9 | 9(0) |  |
@@ -316,7 +343,7 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 4r4k_4 | 4R4K | C 1 2 1 | 107.36 62.82 115.35 / 90 106.57 90 | 1.69 | C2 (5) | 107.38 62.82 115.30 / 90 106.54 90 | 33.24-1.42 | 29.50 | 13.3* (1.50-1.42) | 2046.2 2048.1 | 14(0) |  |
 | 4r4k_5 | 4R4K | C 1 2 1 | 107.36 62.82 115.35 / 90 106.57 90 | 1.69 | C2 (5) | 107.42 62.82 115.28 / 90 106.56 90 | 31.10-1.43 | 32.39 | 13.2* (1.51-1.43) | 2046.2 2048.0 | 14(0) |  |
 | 4r8f | 4R8F | H 3 | 140.17 140.17 348.68 / 90 90 120 | 2.50 | R3 (146) | 140.49 140.49 349.19 / 90 90 120 | 46.16-1.97 | 21.04 | 17.6* (2.09-1.97) | 2048.6 2049.2 | 1(0) |  |
-| 4rwd | 4RWD | C 1 2 1 | 156.23 89.29 96.42 / 90 92.30 90 | 2.70 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1255980) |
+| 4rwd | 4RWD | C 1 2 1 | 156.23 89.29 96.42 / 90 92.30 90 | 2.70 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1255980) |
 | 4tvt | 4TVT | P 41 21 2 | 57.84 57.84 149.58 / 90 90 90 | 1.20 |  |  |  |  |  |  |  | the archive holds no series of 10 or more frames |
 | 4twn | 4TWN | P 1 21 1 | 55.48 38.42 74.14 / 90 101.50 90 | 1.71 | P21 (4) | 55.48 38.42 74.14 / 90 101.50 90 | 39.88-1.40 | 46.15 | 12.2* (1.48-1.40) | 691.5 853.8 | 0(0) |  |
 | 4u97 | 4U97 | P 61 2 2 | 87.58 87.58 421.58 / 90 90 120 | 2.65 | P6322 (182) | 87.70 87.70 421.61 / 90 90 120 | 47.19-2.26 | 18.07 | 15.4* (2.40-2.26) | 1530.7 1541.7 | 4(0) |  |
@@ -344,9 +371,9 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 5cyz_1 | 5CYZ | P 1 21 1 | 54.19 83.99 67.42 / 90 108.53 90 | 1.84 | P21 (4) | 54.11 83.91 67.36 / 90 108.52 90 | 48.16-1.50 | 29.68 | 10.6* (1.59-1.50) | 1286.5 1262.1 | 1(0) |  |
 | 5cyz_2 | 5CYZ | P 1 21 1 | 54.19 83.99 67.42 / 90 108.53 90 | 1.84 | P21 (4) | 54.12 84.11 67.50 / 90 108.54 90 | 48.21-1.69 | 28.00 | 13.1* (1.79-1.69) | 1286.3 1262.0 | 0(0) |  |
 | 5czo | 5CZO | P 1 21 1 | 52.70 83.84 132.51 / 90 92.57 90 | 2.89 | P21 (4) | 52.72 83.85 132.48 / 90 92.59 90 | 48.19-2.36 | 25.94 | 13.1* (2.50-2.36) | 1524.3 1504.9 | 4(0) |  |
-| 5d4i | 5D4I | P 21 21 21 | 63.00 103.00 147.40 / 90 90 90 | 1.60 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1274312) |
+| 5d4i | 5D4I | P 21 21 21 | 63.00 103.00 147.40 / 90 90 90 | 1.60 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1274312) |
 | 5d6a | 5D6A | P 31 2 1 | 104.96 104.96 85.35 / 90 90 120 | 2.70 | P3121 (152) | 104.88 104.88 85.35 / 90 90 120 | 45.42-2.03 | 19.71 | 15.0* (2.15-2.03) | 2123.6 1978.2 | 0(0) |  |
-| 5dgy | 5DGY | P 21 21 21 | 107.48 107.26 460.31 / 90 90 90 | 7.70 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1241101) |
+| 5dgy | 5DGY | P 21 21 21 | 107.48 107.26 460.31 / 90 90 90 | 7.70 |  |  |  |  |  |  |  | not downloaded: XFEL stills (the deposit does not hold the synchrotron data of this entry), cannot be processed with XDS (https://doi.org/10.11577/1241101) |
 | 5e11_1 | 5E11 | C 1 2 1 | 65.30 39.45 39.01 / 90 117.54 90 | 1.80 |  |  |  |  |  |  |  | stills (OSCILLATION_RANGE 0 in the frame headers): cannot be processed with XDS |
 | 5e11_2 | 5E11 | C 1 2 1 | 65.30 39.45 39.01 / 90 117.54 90 | 1.80 |  |  |  |  |  |  |  | stills (OSCILLATION_RANGE 0 in the frame headers): cannot be processed with XDS |
 | 5e11_3 | 5E11 | C 1 2 1 | 65.30 39.45 39.01 / 90 117.54 90 | 1.80 |  |  |  |  |  |  |  | stills (OSCILLATION_RANGE 0 in the frame headers): cannot be processed with XDS |
@@ -452,7 +479,7 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 5wde | 5WDE | H 3 2 | 187.61 187.61 151.36 / 90 90 120 | 1.85 | R32 (155) | 187.58 187.58 151.28 / 90 90 120 | 24.26-1.57 | 31.57 | 14.9* (1.66-1.57) | 1166.4 1137.8 | 10(0) |  |
 | 5ws4_1 | 5WS4 | P 41 21 2 | 229.65 229.65 154.58 / 90 90 90 | 3.40 | P41212 (92) | 229.60 229.60 154.48 / 90 90 90 | 49.08-3.19 | 21.36 | 16.7* (3.38-3.19) | 2048.3 2047.3 | 0(0) |  |
 | 5ws4_2 | 5WS4 | P 41 21 2 | 229.65 229.65 154.58 / 90 90 90 | 3.40 | P41212 (92) | 229.70 229.70 154.59 / 90 90 90 | 49.12-3.19 | 19.23 | 17.0* (3.38-3.19) | 2048.3 2047.2 | 0(0) |  |
-| 5y5h | 5Y5H | P 21 21 21 | 55.02 75.57 101.76 / 90 90 90 | 1.50 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1408090) |
+| 5y5h | 5Y5H | P 21 21 21 | 55.02 75.57 101.76 / 90 90 90 | 1.50 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1408090) |
 | 5zil | 5ZIL | P 63 | 60.59 60.59 110.74 / 90 90 120 | 1.29 | P6322 (182) | 60.65 60.65 110.84 / 90 90 120 | 47.47-0.92 | 5.05 | 41.1* (0.98-0.92) | 1230.5 1295.7 | 6(0) | point group differs from the PDB entry (XDS 622, PDB 6) |
 | 5ziq | 5ZIQ | P 1 | 43.36 59.19 67.52 / 115.36 97.98 97.43 | 1.50 | P1 (1) | 43.37 59.20 67.53 / 115.37 98 97.42 | 41.98-1.08 | 27.99 | 10.3* (1.15-1.08) | 2049.5 2048.7 | 2(0) |  |
 | 6ak1 | 6AK1 | C 2 2 21 | 113.19 163.95 116.67 / 90 90 90 | 2.28 | C2221 (20) | 113.62 164.50 116.96 / 90 90 90 | 47.66-1.65 | 18.61 | 10.7* (1.75-1.65) | 1233.4 1249.4 | 2(0) | not from the frame header: ORGX ORGY - set by the automatic processing: corrected after indexing (another index origin fitted better), confirmed by indexing again, IDXREF 69 % indexed (header 1231.50 1263.50) |
@@ -498,7 +525,7 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 6exi_30 | 6EXI | P 1 21 1 | 90.64 124.36 92.72 / 90 103.71 90 | 1.92 | P2 (3) | 90.67 124.43 92.73 / 90 103.71 90 | 42.35-1.84 | 34.25 | 79.4* (1.96-1.84) | 1240.7 1260.8 | 0(0) | (resolution cutoff refined, then cut back without a further CORRECT: shells of CORRECT.LP up to 1.84 A; overall completeness and I/sigma from these shells, overall CC1/2 that of all data to 1.73 A) |
 | 6f3o | 6F3O | C 1 2 1 | 170.84 99.61 111.83 / 90 101.97 90 | 1.75 | C2 (5) | 170.62 99.51 111.71 / 90 101.99 90 | 43.96-1.52 | 25.06 | 36.3* (1.62-1.52) | 1560.9 1541.1 | 0(0) | several lattices: integrated with the strongest (52 % of the spots; the first indexing solution indexed 14 %) |
 | 6h26 | 6H26 | P 41 21 2 | 71.31 71.31 112.48 / 90 90 90 | 1.29 | P41212 (92) | 71.33 71.33 112.51 / 90 90 90 | 31.90-1.17 | 27.25 | 31.6* (1.24-1.17) | 1532.8 1528.0 | 0(0) |  |
-| 6irk | 6IRK | I 2 2 2 | 93.05 99.00 101.92 / 90 90 90 | 1.75 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1511590) |
+| 6irk | 6IRK | I 2 2 2 | 93.05 99.00 101.92 / 90 90 90 | 1.75 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1511590) |
 | 6iu9_1 | 6IU9 | P 31 | 85.32 85.32 97.57 / 90 90 120 | 3.00 | P31 (144) | 85.07 85.07 98.31 / 90 90 120 | 49.16-2.01 | 13.28 | 10.2* (2.13-2.01) | 1235.1 1294.1 | 1(0) |  |
 | 6iu9_2 | 6IU9 | P 31 | 85.32 85.32 97.57 / 90 90 120 | 3.00 | P31 (144) | 85.07 85.07 98.31 / 90 90 120 | 49.16-2.10 | 8.24 | 12.1* (2.23-2.10) | 1235.1 1294.1 | 0(0) |  |
 | 6iu9_3 | 6IU9 | P 31 | 85.32 85.32 97.57 / 90 90 120 | 3.00 | P31 (144) | 84.76 84.76 97.30 / 90 90 120 | 48.65-2.41 | 8.27 | 10.2* (2.55-2.41) | 1235.0 1294.1 | 4(0) |  |
@@ -507,10 +534,10 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 6iu9_6 | 6IU9 | P 31 | 85.32 85.32 97.57 / 90 90 120 | 3.00 | P3121 (152) | 85.60 85.60 98.45 / 90 90 120 | 49.22-2.23 | 8.03 | 11.5* (2.36-2.23) | 1235.6 1293.7 | 0(0) | point group differs from the PDB entry (XDS 321, PDB 3) |
 | 6iu9_7 | 6IU9 | P 31 | 85.32 85.32 97.57 / 90 90 120 | 3.00 | P3121 (152) | 85.63 85.63 97.91 / 90 90 120 | 48.96-2.69 | 5.40 | 12.6* (2.86-2.69) | 1230.3 1295.0 | 3(0) | point group differs from the PDB entry (XDS 321, PDB 3) |
 | 6iu9_8 | 6IU9 | P 31 | 85.32 85.32 97.57 / 90 90 120 | 3.00 | P3121 (152) | 85.57 85.57 97.68 / 90 90 120 | 48.84-2.61 | 5.23 | 14.4* (2.77-2.61) | 1230.3 1295.0 | 4(0) | point group differs from the PDB entry (XDS 321, PDB 3) |
-| 6jcg | 6JCG | P 31 2 1 | 73.28 73.28 66.71 / 90 90 120 | 2.50 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1508729) |
-| 6jod | 6JOD | C 2 2 21 | 102.55 426.43 52.70 / 90 90 90 | 3.20 |  |  |  |  |  |  |  | not downloaded: 1.3 TB |
-| 6jxq | 6JXQ | P 43 21 2 | 78.53 78.53 38.02 / 90 90 90 | 1.76 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1562533) |
-| 6kcd | 6KCD | P 43 21 2 | 79.45 79.45 38.47 / 90 90 90 | 1.50 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1582295) |
+| 6jcg | 6JCG | P 31 2 1 | 73.28 73.28 66.71 / 90 90 120 | 2.50 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1508729) |
+| 6jod | 6JOD | C 2 2 21 | 102.55 426.43 52.70 / 90 90 90 | 3.20 |  |  |  |  |  |  |  | not downloaded: too large (1.3 TB) |
+| 6jxq | 6JXQ | P 43 21 2 | 78.53 78.53 38.02 / 90 90 90 | 1.76 |  |  |  |  |  |  |  | not downloaded: stills (serial crystallography at a synchrotron), cannot be processed with XDS (https://doi.org/10.11577/1562533) |
+| 6kcd | 6KCD | P 43 21 2 | 79.45 79.45 38.47 / 90 90 90 | 1.50 |  |  |  |  |  |  |  | not downloaded: stills (serial crystallography at a synchrotron), cannot be processed with XDS (https://doi.org/10.11577/1582295) |
 | 6kum_1 | 6KUM | P 1 | 25.88 32.33 49.91 / 72.38 78.06 72.39 | 1.40 | P1 (1) | 25.85 32.32 49.85 / 72.36 78.07 72.20 | 24.42-1.35 | 11.78 | 81.9* (1.43-1.35) | 1546.5 1560.6 | 1(0) |  |
 | 6kum_2 | 6KUM | P 1 | 25.88 32.33 49.91 / 72.38 78.06 72.39 | 1.40 | P1 (1) | 25.92 32.41 50.11 / 72.27 77.88 72.20 | 29.82-1.41 | 11.67 | 71.6* (1.49-1.41) | 1546.1 1560.8 | 0(0) | only 9 % of the spots indexed, but the cell matches the PDB entry; accepted by Kay Diederichs; several lattices: integrated with the strongest (34 % of the spots; the first indexing solution indexed 9 %); split crystal: several lattices of similar size (domains a few degrees apart); the integrated data are one domain among several |
 | 6kum_3 | 6KUM | P 1 | 25.88 32.33 49.91 / 72.38 78.06 72.39 | 1.40 | P1 (1) | 25.76 32.32 49.79 / 72.39 78.26 72.21 | 28.70-1.37 | 12.39 | 80.2* (1.46-1.37) | 1546.3 1561.3 | 1(0) | only 24 % of the spots indexed, but the cell matches the PDB entry; accepted by Kay Diederichs |
@@ -566,14 +593,17 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 6p8p | 6P8P | P 4 | 97.53 97.53 60.13 / 90 90 90 | 1.64 | P4 (75) | 97.27 97.27 60.33 / 90 90 90 | 48.64-1.62 | 23.46 | 10.3* (1.72-1.62) | 1297.9 1261.6 | 10(0) |  |
 | 6p8s | 6P8S | C 2 2 21 | 100.89 124.54 109.14 / 90 90 90 | 2.00 | C2221 (20) | 100.92 124.54 109.14 / 90 90 90 | 45.80-1.90 | 33.05 | 48.1* (2.01-1.90) | 1230.5 1267.6 | 8(0) |  |
 | 6p8u | 6P8U | C 1 2 1 | 169.09 43.37 63.22 / 90 104.18 90 | 1.89 | C2 (5) | 169.14 43.41 63.24 / 90 104.13 90 | 44.21-1.61 | 18.29 | 11.3* (1.71-1.61) | 1309.6 1263.6 | 12(0) |  |
-| 6ptq | 6PTQ | P 1 21 1 | 83.69 83.40 86.87 / 90 107.63 90 | 2.10 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1567731) |
+| 6ptq | 6PTQ | P 1 21 1 | 83.69 83.40 86.87 / 90 107.63 90 | 2.10 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1567731) |
 | 6r16 | 6R16 | P 21 21 21 | 104.37 117.21 138.42 / 90 90 90 | 2.75 | P212121 (19) | 104.41 117.25 138.48 / 90 90 90 | 48.85-2.45 | 37.02 | 10.2* (2.60-2.45) | 1294.8 1217.6 | 4(0) |  |
-| 6r2o | 6R2O | P 21 21 21 | 62.50 80.80 110.80 / 90 90 90 | 2.46 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1601629) |
+| 6r2o | 6R2O | P 21 21 21 | 62.50 80.80 110.80 / 90 90 90 | 2.46 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1601629) |
 | 6rt3 | 6RT3 | P 43 21 2 | 78.86 78.86 36.80 / 90 90 90 | 1.05 | P4212 (90) | 78.87 78.87 36.80 / 90 90 90 | 27.89-1.08 | 15.28 | 96.0* (1.15-1.08) | 1548.1 1523.5 | 8(0) | not from the frame header: ORGX ORGY - set by the automatic processing: centre of the ice/solvent ring in BKGINIT.cbf, IDXREF 86 % indexed (header 1522.0 1525.8) |
-| 6ryg | 6RYG | P 43 | 50.17 50.17 52.25 / 90 90 90 | 0.97 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.21252/aram-j439) |
-| 6rym | 6RYM | P 43 | 50.23 50.23 51.92 / 90 90 90 | 1.46 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.21252/xbsq-d621) |
-| 6ryn | 6RYN | P 43 | 50.28 50.28 52.19 / 90 90 90 | 1.00 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.21252/namb-4704) |
-| 6s1g | 6S1G | P 41 21 2 | 58.32 58.32 150.90 / 90 90 90 | 2.00 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1650022) |
+| 6ryg_1 | 6RYG | P 43 | 50.17 50.17 52.25 / 90 90 90 | 0.97 | P41 (76) | 50.18 50.18 52.25 / 90 90 90 | 26.12-1.05 | 15.44 | 97.6* (1.11-1.05) | 1537.4 1536.2 | 19(0) |  |
+| 6ryg_2 | 6RYG | P 43 | 50.17 50.17 52.25 / 90 90 90 | 0.97 | P41 (76) | 50.25 50.25 52.30 / 90 90 90 | 26.15-1.57 | 15.52 | 99.4* (1.66-1.57) | 1534.5 1528.3 | 9(0) |  |
+| 6rym_1 | 6RYM | P 43 | 50.23 50.23 51.92 / 90 90 90 | 1.46 | P41 (76) | 50.25 50.25 51.96 / 90 90 90 | 25.98-1.54 | 23.99 | 99.1* (1.63-1.54) | 1182.1 1160.8 | 3(0) | not from the frame header: ORGX ORGY - set by the automatic processing: centre of the ice/solvent ring in BKGINIT.cbf, IDXREF 97 % indexed (header 1158.0 1122.7) |
+| 6rym_2 | 6RYM | P 43 | 50.23 50.23 51.92 / 90 90 90 | 1.46 | P4 (75) | 50.25 50.25 51.97 / 90 90 90 | 25.13-1.54 | 22.28 | 99.4* (1.63-1.54) | 1182.1 1160.8 | 2(0) | not from the frame header: ORGX ORGY - set by the automatic processing: centre of the ice/solvent ring in BKGINIT.cbf, IDXREF 95 % indexed (header 1158.0 1122.7) |
+| 6ryn_1 | 6RYN | P 43 | 50.28 50.28 52.19 / 90 90 90 | 1.00 | P41 (76) | 50.29 50.29 52.22 / 90 90 90 | 26.11-0.90 | 27.92 | 44.0* (0.95-0.90) | 1516.2 1539.2 | 7(0) | not from the frame header: ORGX ORGY - set by the automatic processing: centre of the ice/solvent ring in BKGINIT.cbf, IDXREF 60 % indexed (header 1539.7 1554.1) |
+| 6ryn_2 | 6RYN | P 43 | 50.28 50.28 52.19 / 90 90 90 | 1.00 | P41 (76) | 50.43 50.43 52.37 / 90 90 90 | 26.18-2.09 | 32.77 | 99.9* (2.22-2.09) | 1528.0 1519.3 | 2(0) |  |
+| 6s1g | 6S1G | P 41 21 2 | 58.32 58.32 150.90 / 90 90 90 | 2.00 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1650022) |
 | 6tpi | 6TPI | P 21 21 21 | 67.03 100.47 107.78 / 90 90 90 | 2.10 | P212121 (19) | 67.11 100.54 108.07 / 90 90 90 | 49.59-1.87 | 39.35 | 18.9* (1.98-1.87) | 1237.0 1459.4 | 0(0) |  |
 | 6u4k | 6U4K | P 65 | 58.88 58.88 203.80 / 90 90 120 | 2.56 | P61 (169) | 58.92 58.92 204.00 / 90 90 120 | 40.81-2.34 | 10.99 | 18.8* (2.49-2.34) | 1978.4 2063.8 | 1(0) | not from the frame header: ORGX ORGY - set by the automatic processing: end of the beamstop holder shadow in BKGINIT.cbf, IDXREF 72 % indexed (header 1941.80 1912.30) |
 | 6u7f | 6U7F | P 1 21 1 | 99.16 98.57 147.78 / 90 104.42 90 | 2.75 | P21 (4) | 99.16 98.56 148.00 / 90 104.41 90 | 48.02-2.03 | 24.54 | 11.7* (2.15-2.03) | 2012.2 2063.4 | 6(0) |  |
@@ -591,9 +621,9 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 6yjp_4 | 6YJP | C 1 2 1 | 166.04 86.46 111.30 / 90 97.58 90 | 3.10 | C2 (5) | 166.64 86.28 111.29 / 90 97.42 90 | 48.90-3.11 | 28.41 | 11.5* (3.29-3.11) | 1236.3 1281.0 | 3(0) |  |
 | 6yjp_5 | 6YJP | C 1 2 1 | 166.04 86.46 111.30 / 90 97.58 90 | 3.10 | C2 (5) | 166.75 86.66 111.45 / 90 97.54 90 | 49.00-2.82 | 25.36 | 14.2* (2.99-2.82) | 1236.4 1281.0 | 1(0) |  |
 | 6yjp_6 | 6YJP | C 1 2 1 | 166.04 86.46 111.30 / 90 97.58 90 | 3.10 | C2 (5) | 165.50 86.39 111.31 / 90 97.68 90 | 48.89-3.30 | 32.21 | 73.6* (3.50-3.30) | 1237.2 1281.0 | 3(0) |  |
-| 6yrz | 6YRZ | I 2 2 2 | 90.47 104.56 156.90 / 90 90 90 | 1.82 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1775333) |
-| 6ys2 | 6YS2 | P 21 21 21 | 58.95 60.82 180.15 / 90 90 90 | 1.97 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1775333) |
-| 6z5f | 6Z5F | P 21 21 21 | 65.16 125.98 223.53 / 90 90 90 | 2.25 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.23729/c5c46f20-264f-4d56-ac99-a7c14714f4ae) |
+| 6yrz | 6YRZ | I 2 2 2 | 90.47 104.56 156.90 / 90 90 90 | 1.82 |  |  |  |  |  |  |  | not downloaded: XFEL stills (the deposit does not hold the synchrotron data of this entry), cannot be processed with XDS (https://doi.org/10.11577/1775333) |
+| 6ys2 | 6YS2 | P 21 21 21 | 58.95 60.82 180.15 / 90 90 90 | 1.97 |  |  |  |  |  |  |  | not downloaded: XFEL stills (the deposit does not hold the synchrotron data of this entry), cannot be processed with XDS (https://doi.org/10.11577/1775333) |
+| 6z5f | 6Z5F | P 21 21 21 | 65.16 125.98 223.53 / 90 90 90 | 2.25 |  |  |  |  |  |  |  | not downloaded: Fairdata (Finland) does not support automatic downloads (https://doi.org/10.23729/c5c46f20-264f-4d56-ac99-a7c14714f4ae) |
 | 6z9g | 6Z9G | P 1 21 1 | 120.31 93.81 126.95 / 90 105.20 90 | 1.76 | P21 (4) | 120.63 94.07 127.23 / 90 105.21 90 | 40.15-1.72 | 18.57 | 16.0* (1.82-1.72) | 1025.8 1085.3 | 3(0) |  |
 | 6zj6_1 | 6ZJ6 | I 4 | 107.98 107.98 67.28 / 90 90 90 | 1.09 | P21212 (18) | 86.52 135.86 38.45 / 90 90 90 | 45.29-2.11 | 13.46 | 14.6* (2.24-2.11) | 1227.8 1215.0 | 5(0) | probably another crystal form in the same deposit, not the crystal of the PDB entry (with the PDB cell 2 % of the spots index); only 40 % indexed with this cell - treat with caution |
 | 6zj6_2 | 6ZJ6 | I 4 | 107.98 107.98 67.28 / 90 90 90 | 1.09 | P422 (89) | 144.23 144.23 139.80 / 90 90 90 | 48.08-2.99 | 6.02 | 16.8* (3.17-2.99) | 1289.5 1216.9 | 3(0) | probably another crystal form in the same deposit, not the crystal of the PDB entry (with the PDB cell 1 % of the spots index); ISa 6 - treat with caution |
@@ -609,7 +639,7 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 6zj6_12 | 6ZJ6 | I 4 | 107.98 107.98 67.28 / 90 90 90 | 1.09 | I4 (79) | 107.87 107.87 67.26 / 90 90 90 | 39.20-1.07 | 17.68 | 57.2* (1.14-1.07) | 1225.4 1236.8 | 11(0) |  |
 | 6zrw | 6ZRW | P 1 21 1 | 44.50 73.63 111.96 / 90 101.03 90 | 1.35 | P21 (4) | 44.57 73.70 112.07 / 90 100.98 90 | 44.08-1.24 | 24.82 | 45.0* (1.32-1.24) | 1522.2 1540.1 | 0(0) |  |
 | 7ao4 | 7AO4 | P 21 21 21 | 61.87 100.38 107.68 / 90 90 90 | 2.20 | C2221 (20) | 59.21 97.80 108.80 / 90 90 90 | 45.92-1.77 | 33.47 | 23.6* (1.87-1.77) | 1239.8 1249.2 | 1(0) | lattice centring differs from the PDB entry (XDS C, PDB P); cell volume 0.47 x that of the PDB entry: wrong lattice, result not usable |
-| 7av4 | 7AV4 | I 2 2 2 | 93.38 104.68 156.18 / 90 90 90 | 1.94 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1775333) |
+| 7av4 | 7AV4 | I 2 2 2 | 93.38 104.68 156.18 / 90 90 90 | 1.94 |  |  |  |  |  |  |  | not downloaded: XFEL stills (the deposit does not hold the synchrotron data of this entry), cannot be processed with XDS (https://doi.org/10.11577/1775333) |
 | 7bbp | 7BBP | P 1 21 1 | 69.21 58.31 77.12 / 90 99.08 90 | 1.99 | P21 (4) | 69.23 58.33 77.14 / 90 99.08 90 | 47.30-1.75 | 23.01 | 15.6* (1.86-1.75) | 1237.0 1474.1 | 2(0) |  |
 | 7bvt | 7BVT | P 61 2 2 | 92.08 92.08 161.58 / 90 90 120 | 1.47 | P6322 (182) | 92.14 92.14 161.83 / 90 90 120 | 46.07-1.40 | 18.11 | 57.5* (1.49-1.40) | 1054.6 1039.5 | 46(0) |  |
 | 7ccz | 7CCZ | P 21 21 21 | 81.45 79.54 108.68 / 90 90 90 | 1.79 | P212121 (19) | 79.60 81.51 108.79 / 90 90 90 | 39.80-1.55 | 19.79 | 15.5* (1.64-1.55) | 2049.4 2047.6 | 1(0) |  |
@@ -617,11 +647,11 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 7clj_2 | 7CLJ | P 42 21 2 | 72.86 72.86 115.05 / 90 90 90 | 2.60 | P422 (89) | 72.47 72.47 114.82 / 90 90 90 | 31.19-2.63 | 6.64 | 24.2* (2.79-2.63) | 1554.8 1593.4 | 0(0) |  |
 | 7clj_3 | 7CLJ | P 42 21 2 | 72.86 72.86 115.05 / 90 90 90 | 2.60 |  |  |  |  |  |  |  | not data: powder rings only (likely salt), no protein crystal (inspected by Kay Diederichs) |
 | 7clj_4 | 7CLJ | P 42 21 2 | 72.86 72.86 115.05 / 90 90 90 | 2.60 |  |  |  |  |  |  |  | not data: powder rings only (likely salt), no protein crystal (inspected by Kay Diederichs) |
-| 7cvm | 7CVM | I 2 2 2 | 94.55 100.26 103.61 / 90 90 90 | 2.00 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1659492) |
+| 7cvm | 7CVM | I 2 2 2 | 94.55 100.26 103.61 / 90 90 90 | 2.00 |  |  |  |  |  |  |  | not downloaded: stills (serial crystallography at a synchrotron), cannot be processed with XDS (https://doi.org/10.11577/1659492) |
 | 7d6r | 7D6R | P 61 | 146.49 146.49 60.16 / 90 90 120 | 1.60 | P61 (169) | 146.43 146.43 60.16 / 90 90 120 | 47.93-1.38 | 16.48 | 46.5* (1.47-1.38) | 1229.0 1231.6 | 13(0) |  |
 | 7dbu | 7DBU | P 1 | 41.29 48.54 49.03 / 73.25 68.61 89.95 | 1.60 | P1 (1) | 41.35 48.59 49.21 / 73.29 68.48 89.92 | 46.22-1.52 | 16.48 | 53.7* (1.61-1.52) | 1037.4 1042.6 | 8(0) |  |
-| 7dtb | 7DTB | P 43 21 2 | 79.45 79.45 38.47 / 90 90 90 | 1.65 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1844334) |
-| 7dvo | 7DVO | P 1 21 1 | 54.27 101.61 73.19 / 90 92.71 90 | 1.80 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1783177) |
+| 7dtb | 7DTB | P 43 21 2 | 79.45 79.45 38.47 / 90 90 90 | 1.65 |  |  |  |  |  |  |  | not downloaded: stills (serial crystallography at a synchrotron), cannot be processed with XDS (https://doi.org/10.11577/1844334) |
+| 7dvo | 7DVO | P 1 21 1 | 54.27 101.61 73.19 / 90 92.71 90 | 1.80 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1783177) |
 | 7exu | 7EXU | P 32 2 1 | 78.18 78.18 253.50 / 90 90 120 | 2.30 | P3121 (152) | 78.24 78.24 253.53 / 90 90 120 | 46.29-1.87 | 27.11 | 17.9* (1.99-1.87) | 1037.7 1063.2 | 0(0) |  |
 | 7kcn_1 | 7KCN | P 41 2 2 | 67.03 67.03 116.89 / 90 90 90 | 1.46 | P4122 (91) | 67.01 67.01 116.85 / 90 90 90 | 33.51-1.46 | 13.69 | 95.1* (1.55-1.46) | 751.1 854.3 | 0(0) |  |
 | 7kcn_2 | 7KCN | P 41 2 2 | 67.03 67.03 116.89 / 90 90 90 | 1.46 | P4122 (91) | 67.24 67.24 116.78 / 90 90 90 | 38.93-1.58 | 21.57 | 75.3* (1.68-1.58) | 751.8 854.3 | 0(0) |  |
@@ -630,7 +660,7 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 7lgp | 7LGP | H 3 2 | 180.14 180.14 200.09 / 90 90 120 | 1.91 | R32 (155) | 180.42 180.42 200.56 / 90 90 120 | 47.74-1.73 | 13.52 | 15.2* (1.84-1.73) | 1567.2 1558.8 | 2(0) | not from the frame header: ORGX ORGY - set by the automatic processing: end of the beamstop holder shadow in BKGINIT.cbf, IDXREF 95 % indexed (header 1536.0 1536.0) |
 | 7mdn | 7MDN | P 1 | 68.30 69.10 80.19 / 75.52 79.36 60.47 | 2.42 | P1 (1) | 68.26 69.08 80.15 / 75.52 79.35 60.47 | 38.70-1.72 | 28.16 | 77.3* (1.83-1.72) | 1244.6 1260.7 | 9(0) |  |
 | 7mjb | 7MJB | P 21 21 2 | 60.18 62.05 97.30 / 90 90 90 | 1.70 | P21212 (18) | 62.05 60.20 97.27 / 90 90 90 | 43.21-1.52 | 18.92 | 16.0* (1.61-1.52) | 1246.4 1262.7 | 10(0) |  |
-| 7o5k | 7O5K | P 41 21 2 | 58.52 58.52 151.30 / 90 90 90 | 2.05 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1814882) |
+| 7o5k | 7O5K | P 41 21 2 | 58.52 58.52 151.30 / 90 90 90 | 2.05 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1814882) |
 | 7ou1 | 7OU1 | P 1 21 1 | 77.92 91.31 114.16 / 90 97.11 90 | 1.65 | P21 (4) | 77.87 91.31 113.87 / 90 97.12 90 | 35.51-1.44 | 12.21 | 10.6* (1.52-1.44) | 1532.9 1534.7 | 0(0) |  |
 | 7ovp_1 | 7OVP | P 1 21 1 | 50.62 188.60 58.29 / 90 112.90 90 | 2.90 | P21 (4) | 50.74 188.74 58.35 / 90 112.93 90 | 47.19-2.54 | 19.81 | 11.8* (2.69-2.54) | 1248.7 1242.0 | 4(0) |  |
 | 7ovp_2 | 7OVP | P 1 21 1 | 50.62 188.60 58.29 / 90 112.90 90 | 2.90 | P21 (4) | 50.69 188.90 58.40 / 90 112.91 90 | 47.22-2.36 | 13.60 | 11.2* (2.50-2.36) | 1248.8 1242.0 | 4(0) |  |
@@ -638,9 +668,9 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 7ovp_4 | 7OVP | P 1 21 1 | 50.62 188.60 58.29 / 90 112.90 90 | 2.90 | C2 (5) | 108.98 124.12 73.28 / 90 111.73 90 | 35.58-1.94 | 29.78 | 22.8* (2.05-1.94) | 2019.0 2062.7 | 0(0) | lattice centring differs from the PDB entry (XDS C, PDB P); cell differs from the PDB entry by up to 56.2 % (compared as reduced cells) |
 | 7ovp_5 | 7OVP | P 1 21 1 | 50.62 188.60 58.29 / 90 112.90 90 | 2.90 | P2 (3) | 53.10 65.65 72.90 / 90 110.94 90 | 32.83-2.10 | 25.02 | 17.7* (2.23-2.10) | 2019.5 2063.6 | 1(0) | cell volume 0.46 x that of the PDB entry: wrong lattice, result not usable |
 | 7pd5 | 7PD5 | I 41 | 100.27 100.27 123.88 / 90 90 90 | 1.95 | I41 (80) | 100.25 100.25 123.84 / 90 90 90 | 46.63-1.80 | 32.98 | 16.0* (1.91-1.80) | 1228.6 1252.2 | 8(0) |  |
-| 7pwp | 7PWP | P 21 21 21 | 45.56 68.73 161.46 / 90 90 90 | 2.10 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.23729/ba2c02ed-340f-4047-94c5-81ccf11100f9) |
-| 7pwu | 7PWU | P 21 21 21 | 45.34 68.93 160.02 / 90 90 90 | 1.90 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.23729/ba2c02ed-340f-4047-94c5-81ccf11100f9) |
-| 7pww | 7PWW | P 21 21 21 | 45.40 68.62 160.08 / 90 90 90 | 2.15 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.23729/ba2c02ed-340f-4047-94c5-81ccf11100f9) |
+| 7pwp | 7PWP | P 21 21 21 | 45.56 68.73 161.46 / 90 90 90 | 2.10 |  |  |  |  |  |  |  | not downloaded: Fairdata (Finland) does not support automatic downloads (https://doi.org/10.23729/ba2c02ed-340f-4047-94c5-81ccf11100f9) |
+| 7pwu | 7PWU | P 21 21 21 | 45.34 68.93 160.02 / 90 90 90 | 1.90 |  |  |  |  |  |  |  | not downloaded: Fairdata (Finland) does not support automatic downloads (https://doi.org/10.23729/ba2c02ed-340f-4047-94c5-81ccf11100f9) |
+| 7pww | 7PWW | P 21 21 21 | 45.40 68.62 160.08 / 90 90 90 | 2.15 |  |  |  |  |  |  |  | not downloaded: Fairdata (Finland) does not support automatic downloads (https://doi.org/10.23729/ba2c02ed-340f-4047-94c5-81ccf11100f9) |
 | 7qoq | 7QOQ | P 21 21 21 | 71.08 90.38 96.01 / 90 90 90 | 1.93 | P212121 (19) | 71.30 90.80 96.26 / 90 90 90 | 36.50-1.89 | 11.24 | 22.6* (2.01-1.89) | 806.3 815.8 | 4(0) | space group P212121 as in the PDB entry (judged by Kay Diederichs); pointless chose P21; better after refining geometry, profile parameters and frame ranges (frames 1-154 excluded): ISa 15.93, 1.77 A |
 | 7qt8_1 | 7QT8 | P 1 21 1 | 45.24 54.67 116.58 / 90 100.39 90 | 2.01 | P2 (3) | 45.22 54.67 117.28 / 90 101.99 90 | 34.51-2.44 | 11.64 | 79.1* (2.59-2.44) | 1291.6 1312.3 | 0(0) | NOTE: Adjacent frame scales in INTEGRATE.LP differ by a median factor of 2.020. The fitted sinusoid has a period of 2.463 frames and explains 98.1% of the variance in the reciprocal scales. |
 | 7qt8_2 | 7QT8 | P 1 21 1 | 45.24 54.67 116.58 / 90 100.39 90 | 2.01 | P21 (4) | 45.66 54.89 117.88 / 90 102.21 90 | 27.44-2.06 | 12.73 | 21.3* (2.18-2.06) | 1291.7 1312.2 | 0(0) | NOTE: Adjacent frame scales in INTEGRATE.LP differ by a median factor of 1.105. The fitted sinusoid has a period of 2.451 frames and explains 58.9% of the variance in the reciprocal scales. |
@@ -684,9 +714,9 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 7qt8_40 | 7QT8 | P 1 21 1 | 45.24 54.67 116.58 / 90 100.39 90 | 2.01 | P21 (4) | 45.45 54.80 117.04 / 90 100.56 90 | 34.63-3.14 | 35.70 | 82.0* (3.33-3.14) | 1291.8 1312.2 | 0(0) | only 39 % of the spots indexed, but the cell matches the PDB entry; accepted by Kay Diederichs. NOTE: Adjacent frame scales in INTEGRATE.LP differ by a median factor of 1.175. The fitted sinusoid has a period of 2.456 frames and explains 74.4% of the variance in the reciprocal scales. |
 | 7qt8_41 | 7QT8 | P 1 21 1 | 45.24 54.67 116.58 / 90 100.39 90 | 2.01 | C2 (5) | 116.00 54.56 45.13 / 90 100.48 90 | 24.61-2.80 | 19.01 | 42.1* (2.97-2.80) | 1291.3 1312.2 | 0(0) | lattice centring differs from the PDB entry (XDS C, PDB P); cell volume 0.50 x that of the PDB entry: wrong lattice, result not usable. NOTE: Adjacent frame scales in INTEGRATE.LP differ by a median factor of 1.717. The fitted sinusoid has a period of 2.462 frames and explains 96.7% of the variance in the reciprocal scales. |
 | 7qt8_42 | 7QT8 | P 1 21 1 | 45.24 54.67 116.58 / 90 100.39 90 | 2.01 | P21 (4) | 45.13 54.56 116.09 / 90 100.29 90 | 34.44-1.91 | 9.65 | 20.6* (2.02-1.91) | 1291.5 1312.1 | 0(0) | NOTE: ISa is limited to at most 10.7 due to variable flux during data collection (frame scales in INTEGRATE.LP). Adjacent frame scales differ by a median factor of 1.616. The fitted sinusoid has a period of 2.468 frames and explains 95.4% of the variance in the reciprocal scales. The estimated residual intensity variation is 9.4% RMS. |
-| 7r1e | 7R1E | P 21 21 2 | 167.50 157.99 57.43 / 90 90 90 | 2.65 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1873154) |
-| 7r34 | 7R34 | P 1 21 1 | 61.39 60.01 182.90 / 90 90.60 90 | 2.00 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1775333) |
-| 7r59 | 7R59 | P 21 21 21 | 58.38 67.82 86.69 / 90 90 90 | 2.00 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.23729/0b11fe27-a545-48b0-a953-292d1e1e1d38) |
+| 7r1e | 7R1E | P 21 21 2 | 167.50 157.99 57.43 / 90 90 90 | 2.65 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1873154) |
+| 7r34 | 7R34 | P 1 21 1 | 61.39 60.01 182.90 / 90 90.60 90 | 2.00 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1775333) |
+| 7r59 | 7R59 | P 21 21 21 | 58.38 67.82 86.69 / 90 90 90 | 2.00 |  |  |  |  |  |  |  | not downloaded: Fairdata (Finland) does not support automatic downloads (https://doi.org/10.23729/0b11fe27-a545-48b0-a953-292d1e1e1d38) |
 | 7r7j | 7R7J | P 1 | 44.41 74.45 109.40 / 84.66 80.03 82.77 | 2.03 | P1 (1) | 45.19 75.59 111.12 / 84.57 80.10 82.73 | 42.60-2.07 | 9.80 | 11.6* (2.19-2.07) | 2117.8 2004.0 | 0(0) |  |
 | 7rjj | 7RJJ | P 61 | 41.89 41.89 267.93 / 90 90 120 | 1.88 | P6322 (182) | 41.88 41.88 267.69 / 90 90 120 | 35.94-1.62 | 15.98 | 10.5* (1.72-1.62) | 2022.5 2019.3 | 6(0) | point group differs from the PDB entry (XDS 622, PDB 6) |
 | 7rjz | 7RJZ | P 21 21 2 | 60.40 107.37 44.30 / 90 90 90 | 1.70 | P21212 (18) | 60.41 107.41 44.33 / 90 90 90 | 40.98-1.61 | 24.93 | 31.5* (1.71-1.61) | 1046.4 1048.5 | 12(0) |  |
@@ -719,10 +749,10 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 7wdt | 7WDT | P 1 21 1 | 78.13 57.88 98.53 / 90 98.59 90 | 1.65 | P21 (4) | 78.20 57.95 98.55 / 90 98.50 90 | 32.74-1.39 | 20.99 | 16.7* (1.47-1.39) | 1459.8 1438.6 | 13(0) | not from the frame header: EXCLUDE_DATA_RANGE - 86 frames missing from the deposit |
 | 7wez | 7WEZ | C 1 2 1 | 90.47 40.80 97.39 / 90 115.57 90 | 1.90 | C2 (5) | 90.45 40.80 97.36 / 90 115.58 90 | 45.19-1.61 | 32.58 | 15.0* (1.71-1.61) | 1230.7 1252.4 | 7(0) |  |
 | 7xrc | 7XRC | C 1 2 1 | 94.35 50.63 69.31 / 90 129.06 90 | 1.89 | C2 (5) | 94.35 50.65 69.31 / 90 129.05 90 | 28.39-1.78 | 44.77 | 32.3* (1.89-1.78) | 1231.3 1259.9 | 9(2) |  |
-| 7yxa | 7YXA | P 21 21 21 | 59.84 103.42 187.90 / 90 90 90 | 2.20 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1881337) |
+| 7yxa | 7YXA | P 21 21 21 | 59.84 103.42 187.90 / 90 90 90 | 2.20 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1881337) |
 | 7yzx | 7YZX | P 63 2 2 | 169.42 169.42 141.83 / 90 90 120 | 1.90 | P6322 (182) | 169.37 169.37 141.69 / 90 90 120 | 47.23-1.83 | 18.35 | 13.5* (1.94-1.83) | 1261.5 1306.5 | 3(0) |  |
-| 7z1y | 7Z1Y | P 21 21 21 | 45.23 68.33 158.65 / 90 90 90 | 1.75 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.23729/0b11fe27-a545-48b0-a953-292d1e1e1d38) |
-| 7z41 | 7Z41 | P 21 21 21 | 45.30 68.63 158.93 / 90 90 90 | 2.10 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.23729/0b11fe27-a545-48b0-a953-292d1e1e1d38) |
+| 7z1y | 7Z1Y | P 21 21 21 | 45.23 68.33 158.65 / 90 90 90 | 1.75 |  |  |  |  |  |  |  | not downloaded: Fairdata (Finland) does not support automatic downloads (https://doi.org/10.23729/0b11fe27-a545-48b0-a953-292d1e1e1d38) |
+| 7z41 | 7Z41 | P 21 21 21 | 45.30 68.63 158.93 / 90 90 90 | 2.10 |  |  |  |  |  |  |  | not downloaded: Fairdata (Finland) does not support automatic downloads (https://doi.org/10.23729/0b11fe27-a545-48b0-a953-292d1e1e1d38) |
 | 7z7u | 7Z7U | P 43 21 2 | 38.28 38.28 87.32 / 90 90 90 | 2.75 | P41212 (92) | 38.23 38.23 87.23 / 90 90 90 | 23.14-2.49 | 25.70 | 18.3* (2.64-2.49) | 749.8 815.4 | 1(0) |  |
 | 7z8y | 7Z8Y | P 63 | 133.76 133.76 106.71 / 90 90 120 | 2.29 | P63 (173) | 133.80 133.80 106.71 / 90 90 120 | 48.47-2.21 | 23.87 | 20.7* (2.34-2.21) | 1286.6 1306.3 | 6(0) |  |
 | 8a9d | 8A9D | P 43 21 2 | 78.48 78.48 38.14 / 90 90 90 | 2.10 |  |  |  |  |  |  |  | not data: the deposition holds only scaled.mtz, no images |
@@ -739,9 +769,9 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 8egm | 8EGM | C 1 2 1 | 285.26 109.20 108.71 / 90 112.40 90 | 2.20 | C2 (5) | 285.23 109.20 108.70 / 90 112.40 90 | 47.98-1.79 | 29.35 | 12.0* (1.90-1.79) | 2017.4 2019.1 | 7(0) |  |
 | 8egn | 8EGN | P 21 21 21 | 71.69 75.16 109.79 / 90 90 90 | 1.95 | P212121 (19) | 71.82 75.28 109.98 / 90 90 90 | 46.98-1.79 | 30.12 | 25.5* (1.90-1.79) | 1235.2 1217.6 | 2(0) |  |
 | 8eps | 8EPS | P 1 | 63.14 86.89 105.86 / 66.22 73.16 89.32 | 2.65 | P1 (1) | 63.03 86.80 105.77 / 66.18 73.14 89.34 | 45.97-1.81 | 27.35 | 57.8* (1.92-1.81) | 715.4 831.7 | 9(0) |  |
-| 8f4f | 8F4F | P 21 21 21 | 117.53 222.83 309.50 / 90 90 90 | 2.03 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1962727) |
-| 8f4g | 8F4G | P 21 21 21 | 117.57 222.91 310.00 / 90 90 90 | 2.03 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1962727) |
-| 8f4j | 8F4J | P 21 21 21 | 117.34 222.83 309.19 / 90 90 90 | 2.00 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/1962727) |
+| 8f4f | 8F4F | P 21 21 21 | 117.53 222.83 309.50 / 90 90 90 | 2.03 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1962727) |
+| 8f4g | 8F4G | P 21 21 21 | 117.57 222.91 310.00 / 90 90 90 | 2.03 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1962727) |
+| 8f4j | 8F4J | P 21 21 21 | 117.34 222.83 309.19 / 90 90 90 | 2.00 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/1962727) |
 | 8fg7 | 8FG7 | P 21 21 21 | 63.65 71.84 84.67 / 90 90 90 | 1.64 | P212121 (19) | 63.65 71.84 84.68 / 90 90 90 | 31.82-1.51 | 18.23 | 13.0* (1.60-1.51) | 1231.7 1248.8 | 0(0) |  |
 | 8ft8 | 8FT8 | P 65 | 100.88 100.88 49.75 / 90 90 120 | 1.60 | P61 (169) | 100.87 100.87 49.75 / 90 90 120 | 43.68-1.40 | 22.05 | 16.9* (1.49-1.40) | 1232.4 1264.6 | 9(0) |  |
 | 8g28 | 8G28 | P 61 2 2 | 71.53 71.53 151.44 / 90 90 120 | 1.30 | P6322 (182) | 71.56 71.56 151.50 / 90 90 120 | 47.97-1.16 | 21.36 | 15.0* (1.23-1.16) | 2121.1 2000.0 | 1(0) |  |
@@ -760,7 +790,7 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 8k7y | 8K7Y | P 1 21 1 | 75.23 83.51 102.03 / 90 90.66 90 | 1.70 | P21 (4) | 75.51 83.74 102.50 / 90 89.39 90 | 49.36-1.43 | 27.19 | 12.8* (1.52-1.43) | 1226.3 1247.0 | 12(0) |  |
 | 8k9n | 8K9N | P 65 | 49.68 49.68 96.52 / 90 90 120 | 0.86 | P63 (173) | 49.70 49.70 96.55 / 90 90 120 | 21.52-0.50 | 6.32 | 79.2* (0.53-0.50) | 971.9 1159.7 | 3(0) | not from the frame header: ORGX ORGY - set by the automatic processing: the header's beam centre, rotation axis reversed, IDXREF 95 % indexed (header 972.625 1158.61); not from the frame header: ROTATION_AXIS - set by the automatic processing: reversed (header -1 0 0), IDXREF 95 % indexed; not from the frame header: SILICON - 15.3 /mm calculated by hand for the CdTe sensor at 35.4 keV, outside the 5-25 keV range of generate_XDS.INP |
 | 8kg2 | 8KG2 | P 1 | 106.67 134.48 148.22 / 71.52 80.87 87.53 | 3.10 | P1 (1) | 106.76 134.66 148.42 / 71.49 80.86 87.48 | 48.84-2.53 | 17.88 | 11.1* (2.68-2.53) | 2072.8 2084.5 | 0(0) |  |
-| 8oia | 8OIA | C 1 2 1 | 117.00 135.62 94.08 / 90 104.69 90 | 2.30 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.15151/ESRF-DC-1110614788) |
+| 8oia | 8OIA | C 1 2 1 | 117.00 135.62 94.08 / 90 104.69 90 | 2.30 |  |  |  |  |  |  |  | not downloaded: ESRF data portal, no automatic download (https://doi.org/10.15151/ESRF-DC-1110614788) |
 | 8oqh | 8OQH | P 1 21 1 | 29.41 84.44 32.18 / 90 98.32 90 | 1.76 | P21 (4) | 29.37 84.33 32.13 / 90 98.30 90 | 42.17-1.63 | 9.21 | 10.6* (1.72-1.63) | 2072.7 2186.1 | 1(0) | the five zip files of the deposit hold one sweep (frames 1-1800), processed together; only 35 % of the spots indexed, but the cell matches the PDB entry; accepted by Kay Diederichs |
 | 8oqh_1 | 8OQH | P 1 21 1 | 29.41 84.44 32.18 / 90 98.32 90 | 1.76 |  |  |  |  |  |  |  | part of 8oqh: the five zip files of the deposit hold one sweep (frames 1-1800), processed together as 8oqh |
 | 8oqh_2 | 8OQH | P 1 21 1 | 29.41 84.44 32.18 / 90 98.32 90 | 1.76 |  |  |  |  |  |  |  | part of 8oqh: the five zip files of the deposit hold one sweep (frames 1-1800), processed together as 8oqh |
@@ -836,7 +866,7 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 8w6k | 8W6K | P 43 21 2 | 78.56 78.56 37.50 / 90 90 90 | 2.00 |  |  |  |  |  |  |  | the archive holds no series of 10 or more frames |
 | 8wn6 | 8WN6 | P 21 21 21 | 67.54 68.98 96.39 / 90 90 90 | 1.64 |  |  |  |  |  |  |  | not data: incomplete deposit - 2247 of the 3600 frames are empty (0-byte) files, the 820 others are scattered single frames and short runs |
 | 8wna | 8WNA | P 21 21 21 | 68.41 68.42 95.99 / 90 90 90 | 1.16 | P212121 (19) | 68.75 68.67 96.38 / 90 90 90 | 32.38-1.08 | 37.90 | 97.2* (1.15-1.08) | 1222.6 1289.5 | 3(0) |  |
-| 8wzv | 8WZV | P 43 21 2 | 80.80 80.80 37.60 / 90 90 90 | 1.60 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/2203883) |
+| 8wzv | 8WZV | P 43 21 2 | 80.80 80.80 37.60 / 90 90 90 | 1.60 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/2203883) |
 | 8x1a_1 | 8X1A | P 21 21 21 | 57.29 63.31 75.32 / 90 90 90 | 1.60 | P212121 (19) | 57.25 63.27 75.28 / 90 90 90 | 29.16-1.41 | 26.28 | 57.6* (1.50-1.41) | 1730.4 1729.7 | 3(0) |  |
 | 8x1a_2 | 8X1A | P 21 21 21 | 57.29 63.31 75.32 / 90 90 90 | 1.60 | P212121 (19) | 57.05 63.06 75.02 / 90 90 90 | 31.34-1.78 | 27.20 | 94.0* (1.89-1.78) | 1506.8 1504.7 | 1(0) |  |
 | 8x1a_3 | 8X1A | P 21 21 21 | 57.29 63.31 75.32 / 90 90 90 | 1.60 | P212121 (19) | 57.22 63.24 75.25 / 90 90 90 | 31.44-1.60 | 27.72 | 88.1* (1.70-1.60) | 1730.8 1729.7 | 0(0) |  |
@@ -858,7 +888,7 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 9eae | 9EAE | P 43 21 2 | 135.35 135.35 172.80 / 90 90 90 | 2.53 | P41212 (92) | 135.36 135.36 172.81 / 90 90 90 | 43.87-2.08 | 14.02 | 10.6* (2.21-2.08) | 2077.6 2182.1 | 5(0) |  |
 | 9eez | 9EEZ | P 21 21 21 | 40.14 64.19 137.18 / 90 90 90 | 1.60 | P212121 (19) | 40.08 64.13 137.06 / 90 90 90 | 46.83-1.57 | 22.34 | 16.8* (1.66-1.57) | 2100.5 2201.8 | 5(0) |  |
 | 9enh | 9ENH | C 2 2 21 | 156.64 158.28 217.59 / 90 90 90 | 2.30 | C2221 (20) | 156.43 158.07 217.41 / 90 90 90 | 49.50-2.14 | 12.57 | 14.5* (2.27-2.14) | 2042.0 2236.0 | 1(0) |  |
-| 9ent | 9ENT | P 1 | 53.51 61.19 65.01 / 102.57 99.13 93.67 | 2.20 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.15151/ESRF-DC-1562957625) |
+| 9ent | 9ENT | P 1 | 53.51 61.19 65.01 / 102.57 99.13 93.67 | 2.20 |  |  |  |  |  |  |  | not downloaded: ESRF data portal, no automatic download (https://doi.org/10.15151/ESRF-DC-1562957625) |
 | 9ep5 | 9EP5 | C 2 2 21 | 41.84 185.32 128.39 / 90 90 90 | 1.64 | C2221 (20) | 41.88 185.56 128.52 / 90 90 90 | 30.52-1.48 | 15.57 | 12.6* (1.57-1.48) | 1237.0 1463.3 | 0(0) |  |
 | 9ewk_1 | 9EWK | P 1 21 1 | 22.73 18.77 41.06 / 90 90.55 90 | 0.70 | P2 (3) | 22.73 18.78 41.09 / 90 90.55 90 | 20.54-0.70 | 42.94 | 14.9* (0.74-0.70) | 1254.8 1263.5 | 1(0) |  |
 | 9ewk_2 | 9EWK | P 1 21 1 | 22.73 18.77 41.06 / 90 90.55 90 | 0.70 | P21 (4) | 22.73 18.78 41.09 / 90 90.55 90 | 18.78-0.70 | 47.35 | 11.5* (0.74-0.70) | 1254.8 1263.5 | 1(0) |  |
@@ -874,24 +904,24 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 9ewk_12 | 9EWK | P 1 21 1 | 22.73 18.77 41.06 / 90 90.55 90 | 0.70 | P2 (3) | 22.76 18.80 41.06 / 90 90.53 90 | 18.80-0.70 | 45.14 | 10.2* (0.74-0.70) | 1254.6 1263.5 | 1(0) |  |
 | 9ewk_13 | 9EWK | P 1 21 1 | 22.73 18.77 41.06 / 90 90.55 90 | 0.70 | P21 (4) | 22.77 18.81 41.05 / 90 90 90.28 | 17.10-0.79 | 46.00 | 16.9* (0.83-0.79) | 1254.9 1263.5 | 0(0) |  |
 | 9fhc | 9FHC | I 2 3 | 227.46 227.46 227.46 / 90 90 90 | 2.20 | I23 (197) | 227.39 227.39 227.39 / 90 90 90 | 44.60-1.88 | 28.39 | 24.5* (2.00-1.88) | 1551.1 1571.4 | 6(0) |  |
-| 9fm0 | 9FM0 | P 1 21 1 | 87.58 92.31 105.22 / 90 104.83 90 | 2.56 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.15151/ESRF-DC-1732137788) |
+| 9fm0 | 9FM0 | P 1 21 1 | 87.58 92.31 105.22 / 90 104.83 90 | 2.56 |  |  |  |  |  |  |  | not downloaded: ESRF data portal, no automatic download (https://doi.org/10.15151/ESRF-DC-1732137788) |
 | 9fmp | 9FMP | P 21 21 21 | 71.13 100.89 109.68 / 90 90 90 | 2.69 | P212121 (19) | 71.20 101.03 109.80 / 90 90 90 | 48.24-2.47 | 9.96 | 13.9* (2.62-2.47) | 1232.9 1260.2 | 4(0) |  |
 | 9g3k | 9G3K | P 1 21 1 | 50.35 80.17 52.41 / 90 109.36 90 | 1.55 | P21 (4) | 50.31 80.08 52.39 / 90 109.35 90 | 47.47-1.12 | 17.36 | 60.3* (1.19-1.12) | 1464.9 1651.7 | 0(0) |  |
-| 9gdj | 9GDJ | P 41 21 2 | 123.92 123.92 126.44 / 90 90 90 | 1.47 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.15151/ESRF-DC-1848199439) |
+| 9gdj | 9GDJ | P 41 21 2 | 123.92 123.92 126.44 / 90 90 90 | 1.47 |  |  |  |  |  |  |  | not downloaded: ESRF data portal, no automatic download (https://doi.org/10.15151/ESRF-DC-1848199439) |
 | 9h0q | 9H0Q | H 3 2 | 169.51 169.51 344.04 / 90 90 120 | 2.55 | R32 (155) | 169.51 169.51 344.06 / 90 90 120 | 47.49-1.92 | 29.98 | 11.1* (2.04-1.92) | 1447.8 1680.3 | 6(0) |  |
 | 9hg1_1 | 9HG1 | P 1 | 112.57 113.60 178.06 / 82.70 77.24 66.75 | 2.30 | P1 (1) | 112.68 113.69 178.24 / 82.70 77.24 66.75 | 49.37-2.19 | 27.04 | 19.1* (2.33-2.19) | 1240.6 1260.5 | 4(0) |  |
 | 9hg1_2 | 9HG1 | P 1 | 112.57 113.60 178.06 / 82.70 77.24 66.75 | 2.30 | P1 (1) | 112.87 113.91 178.27 / 82.73 77.21 66.72 | 49.08-2.19 | 27.16 | 41.9* (2.33-2.19) | 1240.3 1260.5 | 3(0) |  |
 | 9hg3 | 9HG3 | P 1 21 1 | 113.08 145.93 146.32 / 90 95.93 90 | 2.30 | P21 (4) | 113.01 145.86 146.22 / 90 95.94 90 | 48.62-2.32 | 25.67 | 20.4* (2.46-2.32) | 1231.3 1260.2 | 4(1) |  |
-| 9hgd | 9HGD | C 1 2 1 | 108.63 43.79 67.52 / 90 128.38 90 | 1.50 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.15151/ESRF-DC-1979522808) |
+| 9hgd | 9HGD | C 1 2 1 | 108.63 43.79 67.52 / 90 128.38 90 | 1.50 |  |  |  |  |  |  |  | not downloaded: ESRF data portal, no automatic download (https://doi.org/10.15151/ESRF-DC-1979522808) |
 | 9hs7 | 9HS7 | P 65 | 65.44 65.44 88.77 / 90 90 120 | 1.70 | P61 (169) | 65.38 65.38 88.73 / 90 90 120 | 30.67-1.70 | 21.50 | 12.9* (1.80-1.70) | 1232.8 1300.2 | 10(0) |  |
-| 9hw6 | 9HW6 | P 1 21 1 | 70.91 161.73 83.28 / 90 92.21 90 | 2.90 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.15151/esrf-dc-2011729973) |
-| 9i9x | 9I9X | I 2 3 | 101.34 101.34 101.34 / 90 90 90 | 1.42 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.15151/ESRF-DC-2039871972) |
+| 9hw6 | 9HW6 | P 1 21 1 | 70.91 161.73 83.28 / 90 92.21 90 | 2.90 |  |  |  |  |  |  |  | not downloaded: ESRF data portal, no automatic download (https://doi.org/10.15151/esrf-dc-2011729973) |
+| 9i9x | 9I9X | I 2 3 | 101.34 101.34 101.34 / 90 90 90 | 1.42 |  |  |  |  |  |  |  | not downloaded: ESRF data portal, no automatic download (https://doi.org/10.15151/ESRF-DC-2039871972) |
 | 9j6n | 9J6N | P 1 21 1 | 82.36 57.35 109.73 / 90 94.93 90 | 1.70 | P21 (4) | 82.37 57.34 109.71 / 90 94.93 90 | 47.41-1.31 | 30.98 | 12.8* (1.39-1.31) | 758.0 852.8 | 7(0) |  |
 | 9jzo | 9JZO | P 1 | 41.63 43.10 54.20 / 112.97 90.11 118.18 | 1.40 | P1 (1) | 41.62 43.04 54.17 / 112.94 90.09 118.27 | 35.68-1.25 | 13.75 | 93.9* (1.33-1.25) | 1233.3 1264.0 | 0(0) |  |
 | 9khr | 9KHR | P 21 21 21 | 48.70 50.31 78.02 / 90 90 90 | 2.00 | P212121 (19) | 48.69 50.30 78.00 / 90 90 90 | 42.28-1.36 | 21.29 | 11.2* (1.45-1.36) | 1546.1 1532.6 | 3(0) |  |
 | 9lpx | 9LPX | P 21 21 21 | 69.54 71.23 97.20 / 90 90 90 | 1.32 | P212121 (19) | 69.54 71.22 97.18 / 90 90 90 | 44.29-1.05 | 14.58 | 16.2* (1.11-1.05) | 1222.0 1289.3 | 0(0) |  |
 | 9lxl | 9LXL | P 41 21 2 | 76.76 76.76 225.34 / 90 90 90 | 2.19 | P41212 (92) | 78.00 78.00 227.40 / 90 90 90 | 49.62-2.17 | 14.73 | 18.3* (2.30-2.17) | 2091.5 2460.4 | 0(0) |  |
-| 9m7d | 9M7D | P 43 21 2 | 97.03 97.03 405.18 / 90 90 90 | 2.30 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.51093/xrd-00230) |
+| 9m7d | 9M7D | P 43 21 2 | 97.03 97.03 405.18 / 90 90 90 | 2.30 |  |  |  |  |  |  |  | not downloaded: not on the download server of XRDa (https://doi.org/10.51093/xrd-00230) |
 | 9min | 9MIN | P 21 21 21 | 95.45 98.54 155.74 / 90 90 90 | 2.05 | P21212 (18) | 95.48 98.52 77.89 / 90 90 90 | 49.26-1.96 | 16.66 | 16.6* (2.08-1.96) | 1571.6 1625.1 | 2(0) | cell volume 0.50 x that of the PDB entry: wrong lattice, result not usable |
 | 9mug | 9MUG | P 21 21 21 | 33.03 64.96 65.26 / 90 90 90 | 1.45 | P212121 (19) | 33.03 64.94 65.25 / 90 90 90 | 46.03-1.45 | 14.92 | 87.8* (1.54-1.45) | 2073.6 2194.9 | 16(0) |  |
 | 9myp | 9MYP | P 21 21 21 | 38.65 106.95 131.40 / 90 90 90 | 1.84 | P212121 (19) | 38.67 107.01 131.52 / 90 90 90 | 43.84-1.70 | 18.48 | 15.8* (1.80-1.70) | 2073.3 2195.3 | 16(0) |  |
@@ -922,16 +952,16 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 9qbt_10 | 9QBT | H 3 2 | 119.78 119.78 167.24 / 90 90 120 | 2.33 |  |  |  |  |  |  |  | duplicate of 9qbt_1: copy of the master.h5 in the SLS autoprocessing folders, without its data files |
 | 9qdu | 9QDU | P 43 21 2 | 75.48 75.48 231.74 / 90 90 90 | 2.35 | P41212 (92) | 75.53 75.53 231.94 / 90 90 90 | 48.51-2.06 | 13.39 | 17.6* (2.18-2.06) | 1202.0 1303.0 | 0(0) |  |
 | 9qlk | 9QLK | P 32 | 141.71 141.71 57.13 / 90 90 120 | 2.14 | P31 (144) | 141.74 141.74 57.14 / 90 90 120 | 44.48-1.88 | 24.17 | 15.4* (1.99-1.88) | 1574.9 1620.0 | 0(0) |  |
-| 9qvu | 9QVU | P 1 21 1 | 55.18 106.78 55.47 / 90 92.25 90 | 1.75 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.21252/m42p-9x07) |
+| 9qvu | 9QVU | P 1 21 1 | 55.18 106.78 55.47 / 90 92.25 90 | 1.75 | P21 (4) | 55.18 106.74 55.42 / 90 92.23 90 | 39.86-1.47 | 34.49 | 13.3* (1.56-1.47) | 1236.7 1459.5 | 11(0) |  |
 | 9qvv_1 | 9QVV | I 2 2 2 | 120.14 123.80 123.79 / 90 90 90 | 2.72 |  |  |  |  |  |  |  | duplicate of 9qvv_2 (.nxs copy of the same sweep) |
 | 9qvv_2 | 9QVV | I 2 2 2 | 120.14 123.80 123.79 / 90 90 90 | 2.72 | I222 (23) | 120.13 123.79 123.77 / 90 90 90 | 49.52-2.46 | 29.18 | 12.1* (2.60-2.46) | 2046.4 2183.1 | 4(0) |  |
 | 9qvv_3 | 9QVV | I 2 2 2 | 120.14 123.80 123.79 / 90 90 90 | 2.72 |  |  |  |  |  |  |  | duplicate of 9qvv_4 (.nxs copy of the same sweep) |
 | 9qvv_4 | 9QVV | I 2 2 2 | 120.14 123.80 123.79 / 90 90 90 | 2.72 | I222 (23) | 120.25 123.88 123.92 / 90 90 90 | 49.57-2.54 | 28.22 | 10.4* (2.69-2.54) | 2046.4 2183.1 | 4(0) |  |
-| 9qzt | 9QZT | P 1 21 1 | 56.45 115.05 69.80 / 90 92.68 90 | 2.20 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.11577/2341297) |
+| 9qzt | 9QZT | P 1 21 1 | 56.45 115.05 69.80 / 90 92.68 90 | 2.20 |  |  |  |  |  |  |  | not downloaded: XFEL stills, cannot be processed with XDS (https://doi.org/10.11577/2341297) |
 | 9rcs | 9RCS | P 1 21 1 | 70.01 78.80 82.34 / 90 88.64 90 | 3.01 | P21 (4) | 70.80 79.44 83.02 / 90 91.33 90 | 35.83-3.20 | 11.89 | 19.1* (3.40-3.20) | 1576.8 1689.1 | 3(0) |  |
 | 9rcu | 9RCU | P 21 21 21 | 47.55 76.86 204.97 / 90 90 90 | 2.99 | P212121 (19) | 47.80 77.00 205.57 / 90 90 90 | 47.80-3.10 | 12.84 | 12.7* (3.29-3.10) | 2142.9 2216.9 | 3(0) | only 49 % of the spots indexed, but the cell matches the PDB entry; accepted by Kay Diederichs |
-| 9rlq | 9RLQ | P 21 21 21 | 45.02 67.98 155.09 / 90 90 90 | 1.80 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.23729/fd-254b174b-3e7f-3261-9ffc-1d4147113de1) |
-| 9rls | 9RLS | P 1 | 48.59 71.65 131.46 / 102.57 96.38 90.01 | 2.75 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.23729/fd-254b174b-3e7f-3261-9ffc-1d4147113de1) |
+| 9rlq | 9RLQ | P 21 21 21 | 45.02 67.98 155.09 / 90 90 90 | 1.80 |  |  |  |  |  |  |  | not downloaded: Fairdata (Finland) does not support automatic downloads (https://doi.org/10.23729/fd-254b174b-3e7f-3261-9ffc-1d4147113de1) |
+| 9rls | 9RLS | P 1 | 48.59 71.65 131.46 / 102.57 96.38 90.01 | 2.75 |  |  |  |  |  |  |  | not downloaded: Fairdata (Finland) does not support automatic downloads (https://doi.org/10.23729/fd-254b174b-3e7f-3261-9ffc-1d4147113de1) |
 | 9rp2 | 9RP2 | P 21 21 21 | 62.81 98.05 106.83 / 90 90 90 | 1.93 | P212121 (19) | 62.79 98.02 106.82 / 90 90 90 | 17.80-1.58 | 20.61 | 12.0* (1.67-1.58) | 741.9 842.1 | 0(0) |  |
 | 9rp9 | 9RP9 | C 1 2 1 | 73.48 59.78 91.67 / 90 100.85 90 | 2.10 | C2 (5) | 73.47 59.79 91.69 / 90 100.86 90 | 46.04-1.86 | 23.38 | 12.4* (1.97-1.86) | 2050.4 2219.1 | 8(0) |  |
 | 9s01 | 9S01 | P 21 21 2 | 164.20 88.11 116.25 / 90 90 90 | 1.65 |  |  |  |  |  |  |  | the archive holds no series of 10 or more frames |
@@ -943,7 +973,7 @@ XDS values: final CORRECT step of the automatic XDS processing (XDS_ASCII.HKL); 
 | 9sn0 | 9SN0 | I 4 | 148.38 148.38 39.34 / 90 90 90 | 2.20 | I4 (79) | 148.36 148.36 39.34 / 90 90 90 | 38.02-1.90 | 26.80 | 19.7* (2.02-1.90) | 2001.4 2247.6 | 11(0) |  |
 | 9snu | 9SNU | I 4 | 149.35 149.35 39.44 / 90 90 90 | 2.62 | I4 (79) | 149.50 149.50 39.52 / 90 90 90 | 47.28-2.29 | 21.70 | 13.1* (2.43-2.29) | 1569.9 1557.5 | 0(0) |  |
 | 9t6r | 9T6R | P 32 2 1 | 109.77 109.77 124.48 / 90 90 120 | 3.01 | P3121 (152) | 109.75 109.75 124.45 / 90 90 120 | 47.52-3.12 | 38.23 | 16.0* (3.31-3.12) | 1579.4 1700.0 | 2(0) |  |
-| 9tdq | 9TDQ | P 31 | 86.90 86.90 84.96 / 90 90 120 | 1.65 |  |  |  |  |  |  |  | not downloaded: no automatic download from this archive (https://doi.org/10.23729/fd-4324791a-9a90-369e-9e23-cb457d0a3f48) |
+| 9tdq | 9TDQ | P 31 | 86.90 86.90 84.96 / 90 90 120 | 1.65 |  |  |  |  |  |  |  | not downloaded: Fairdata (Finland) does not support automatic downloads (https://doi.org/10.23729/fd-4324791a-9a90-369e-9e23-cb457d0a3f48) |
 | 9uoa | 9UOA | P 41 21 2 | 61.26 61.26 83.12 / 90 90 90 | 1.96 | P41212 (92) | 61.21 61.21 83.08 / 90 90 90 | 34.37-1.71 | 18.73 | 18.8* (1.81-1.71) | 2082.4 2145.1 | 10(2) |  |
 | 9us6 | 9US6 | P 1 21 1 | 74.88 107.50 82.08 / 90 96.59 90 | 2.70 | P21 (4) | 74.98 107.58 82.17 / 90 96.72 90 | 43.60-2.15 | 14.78 | 11.3* (2.28-2.15) | 1025.5 1025.3 | 0(0) |  |
 | 9vx7 | 9VX7 | P 64 | 122.52 122.52 118.92 / 90 90 120 | 4.85 |  |  |  |  |  |  |  | multi-lattice, low resolution, cell looks orthorhombic but scales in P2, cell and space group do not fit PDB, PDB is poor (inspected by Kay Diederichs) |
